@@ -1,4 +1,8 @@
-<?php require __DIR__ . '/partials/_livro.php'; ?>
+<div class="mt-6">
+
+    <?php require __DIR__ . '/partials/_livro.php'; ?>
+
+</div>
 
 <h2>Avaliações</h2>
 

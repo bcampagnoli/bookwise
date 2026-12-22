@@ -10,7 +10,7 @@
 
             <?php else: ?>
 
-                <div class="w-full aspect-2/3 rounded bg-stone-800 flex items-center justify-center text-4xl">📖</div>
+                <div class="w-full max-w-40 aspect-2/3 rounded bg-stone-800 flex items-center justify-center text-4xl">📖</div>
 
             <?php endif; ?>
 
@@ -20,7 +20,7 @@
 
             <a href="/livro?id=<?= e($livro->id) ?>" class="font-semibold hover:underline"><?= e($livro->titulo) ?></a>
             <div class="text-xs italic"><?= e($livro->autor) ?>, <?= e($livro->ano_de_lancamento) ?></div>
-            <div class="text-xs italic"><?= str_repeat('⭐', (int) $livro->nota_avaliacao) ?>&nbsp;(<?= $livro->count_avaliacoes ?> Avaliações)</div>
+            <div class="text-xs italic"><?= str_repeat('⭐', (int) $livro->nota_avaliacao) ?>&nbsp;(<?= $livro->count_avaliacoes ?> <?= $livro->count_avaliacoes == 1 ? 'Avaliação' : 'Avaliações' ?>)</div>
 
         </div>
 

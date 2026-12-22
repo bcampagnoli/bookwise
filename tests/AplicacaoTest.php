@@ -98,7 +98,7 @@ class AplicacaoTest extends TestCase
     public function test_media_das_notas(): void
     {
         // Vidas Secas tem uma única avaliação, com nota 5
-        $this->assertStringContainsString('⭐⭐⭐⭐⭐&nbsp;(1 Avaliações)', $this->get('/?pesquisar=Vidas'));
+        $this->assertStringContainsString('⭐⭐⭐⭐⭐&nbsp;(1 Avaliação)', $this->get('/?pesquisar=Vidas'));
     }
 
     public function test_cadastro_e_login(): void
