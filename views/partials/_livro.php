@@ -4,20 +4,28 @@
 
         <div class="w-1/3">
 
-            <img src="<?= $livro->imagem ?>" alt="Imagem do Livro" class="w-60 rounded">
+            <?php if ($livro->imagem): ?>
+
+                <img src="/<?= e($livro->imagem) ?>" alt="Capa de <?= e($livro->titulo) ?>" class="w-60 rounded">
+
+            <?php else: ?>
+
+                <div class="w-full aspect-2/3 rounded bg-stone-800 flex items-center justify-center text-4xl">📖</div>
+
+            <?php endif; ?>
 
         </div>
 
         <div class=" flex flex-col gap-1">
 
-            <a href="/livro?id=<?= $livro->id ?>" class="font-semibold hover:underline"><?= $livro->titulo ?></a>
-            <div class="text-xs italic"><?= $livro->autor ?></div>
-            <div class="text-xs italic"><?= str_repeat('⭐', $livro->nota_avaliacao) ?>(<?= $livro->count_avaliacoes ?> Avaliações)</div>
+            <a href="/livro?id=<?= e($livro->id) ?>" class="font-semibold hover:underline"><?= e($livro->titulo) ?></a>
+            <div class="text-xs italic"><?= e($livro->autor) ?>, <?= e($livro->ano_de_lancamento) ?></div>
+            <div class="text-xs italic"><?= str_repeat('⭐', (int) $livro->nota_avaliacao) ?>&nbsp;(<?= $livro->count_avaliacoes ?> Avaliações)</div>
 
         </div>
 
     </div>
 
-    <div class="text-sm mt-2"><?= $livro->descricao ?></div>
+    <div class="text-sm mt-2"><?= nl2br(e($livro->descricao)) ?></div>
 
 </div>

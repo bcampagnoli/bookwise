@@ -1,11 +1,14 @@
 <?php
 
+namespace App\Models;
+
 /**
  * Representação de 1 Registro do banco de dados
- * 
+ *
  * Em forma de CLASSE
  */
-class Livro {
+class Livro
+{
     public $id;
     public $titulo;
     public $autor;
@@ -16,11 +19,9 @@ class Livro {
     public $nota_avaliacao;
     public $count_avaliacoes;
 
-    public function query($where, $params)
+    private static function query($where, $params)
     {
-        $database = new Database(config('database'));
-
-        return $database->query(
+        return db()->query(
             query: "
                 select
                     l.id,
@@ -29,7 +30,8 @@ class Livro {
                     l.descricao,
                     l.ano_de_lancamento,
                     l.imagem,
-                    round(sum(a.nota) / 5.0) as nota_avaliacao,
+                    l.usuario_id,
+                    round(avg(a.nota)) as nota_avaliacao,
                     count(a.id) as count_avaliacoes
                 from
                     livros l
@@ -41,25 +43,27 @@ class Livro {
                     l.autor,
                     l.descricao,
                     l.ano_de_lancamento,
-                    l.imagem;
+                    l.imagem,
+                    l.usuario_id
+                order by l.titulo
             ",
             class: self::class,
             params: $params
-        ); 
+        );
     }
 
     public static function get($id)
     {
-        return (new self)->query('l.id = :id', ['id' => $id])->fetch();
+        return self::query('l.id = :id', ['id' => $id])->fetch();
     }
 
     public static function all($filtro)
     {
-        return (new self)->query('l.titulo like :filtro', ['filtro' => "%$filtro%"])->fetchAll();
+        return self::query('l.titulo like :filtro', ['filtro' => "%$filtro%"])->fetchAll();
     }
 
     public static function meus($usuario_id)
     {
-        return (new self)->query('l.usuario_id = :usuario_id', ['usuario_id' => $usuario_id])->fetchAll();
+        return self::query('l.usuario_id = :usuario_id', ['usuario_id' => $usuario_id])->fetchAll();
     }
 }

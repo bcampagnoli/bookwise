@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -32,7 +32,19 @@
 
                 <?php if (auth()): ?>
 
-                    <li><a href="/logout">Oi, <?= auth()->nome ?></a></li>
+                    <li class="flex space-x-4">
+
+                        <span>Oi, <?= e(auth()->nome) ?></span>
+
+                        <form method="POST" action="/logout">
+
+                            <?= csrf_field() ?>
+
+                            <button type="submit" class="hover:underline cursor-pointer">Sair</button>
+
+                        </form>
+
+                    </li>
 
                 <?php else: ?>
 
@@ -52,13 +64,13 @@
 
             <div class="border-green-800 bg-green-900 text-green-400 px-4 py-1 rounded-md border-2 text-sm font-bold">
 
-                <?= $mensagem ?>
+                <?= e($mensagem) ?>
 
             </div>
 
         <?php endif; ?>
 
-        <?php require "../views/{$view}.view.php" ?>
+        <?php require base_path("views/{$view}.view.php"); ?>
 
     </main>
 

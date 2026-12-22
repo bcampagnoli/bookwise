@@ -1,10 +1,21 @@
 <?php
-$controller = str_replace('/', '', parse_url($_SERVER['REQUEST_URI'])['path']);
 
-if (!$controller) $controller = 'index';
+$caminho = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
+$controller = trim($caminho, '/') ?: 'index';
 
-if (! file_exists("../controllers/{$controller}.controller.php")) {
+// Só letras minúsculas e hífen: impede que a URL aponte para fora de controllers/
+if (! preg_match('/^[a-z-]+$/', $controller)) {
     abort(404);
 }
 
-require "../controllers/{$controller}.controller.php";
+$arquivo = base_path("controllers/{$controller}.controller.php");
+
+if (! file_exists($arquivo)) {
+    abort(404);
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verificar_csrf();
+}
+
+require $arquivo;
