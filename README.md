@@ -1,84 +1,82 @@
 # Bookwise 📚
 
-## Overview
+[![Tests](https://github.com/bcampagnoli/bookwise/actions/workflows/tests.yml/badge.svg)](https://github.com/bcampagnoli/bookwise/actions/workflows/tests.yml)
+![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-Bookwise is a web application built with pure PHP following an
-MVC-inspired architecture. The project was created to practice
-application structure concepts such as routing, controllers, views, and
-separation of concerns without using frameworks.
+A book catalog with reviews, written in plain PHP. Routing, validation, flash
+messages, authentication and models are all built by hand, with no framework,
+to practice what frameworks usually hide. The interface is in Portuguese.
 
-It allows users to manage and explore books while demonstrating clean
-code organization and backend fundamentals.
-
-------------------------------------------------------------------------
-
-## Purpose
-
-The main goal of this project is to:
-
--   Practice building a web application from scratch
--   Implement a simple routing system
--   Apply MVC concepts in plain PHP
--   Improve code organization and maintainability
-
-------------------------------------------------------------------------
+![Book list with covers, authors and star ratings](docs/screenshots/home.png)
 
 ## Features
 
--   Book management (create, list, update, delete)
--   Custom routing system
--   Controllers handling business logic
--   Views for UI rendering
--   Organized project structure
+- Browse and search books by title
+- Sign up, log in and log out
+- Add your own books, with an optional cover image
+- Rate books from 1 to 5 and write reviews
 
-------------------------------------------------------------------------
+![Book page with its reviews](docs/screenshots/book.png)
 
-## Tech Stack
+## Getting started
 
--   PHP
--   HTML
--   CSS
--   MySQL or SQLite
--   MVC-style architecture
+You need PHP 8.3+ with the `curl`, `fileinfo`, `mbstring` and `pdo_sqlite`
+extensions, and [Composer](https://getcomposer.org).
 
-------------------------------------------------------------------------
-
-## Getting Started
-
-### Requirements
-
--   PHP 8+
--   Web server (Apache, Nginx, or PHP built-in server)
--   Database
-
-### Installation
-
-git clone https://github.com/bcampagnoli/bookwise.git 
+```bash
+git clone https://github.com/bcampagnoli/bookwise.git
 cd bookwise
+composer install
+composer setup   # creates the SQLite database with demo data
+composer start   # http://localhost:8888
+```
 
-### Run locally
+Log in with the demo account `ana@example.com` and password `Bookwise#123`.
 
-php -S localhost:8000 -t public
+To start over, delete `database/database.sqlite` and run `composer setup` again.
 
-Open in browser: http://localhost:8000
+## How it works
 
-------------------------------------------------------------------------
+Every request goes through `public/index.php`, and `routes.php` maps the URL to
+a file: `/meus-livros` runs `controllers/meus-livros.controller.php`.
 
-## Possible Improvements
+```
+public/        Front controller and uploaded covers (the only public folder)
+controllers/   One file per route
+src/           Database, Validacao, Flash, Imagem and the models
+views/         PHP templates
+database/      Schema and demo data script
+tests/         Unit and end-to-end tests
+```
 
--   Authentication system
--   REST API
--   Pagination and search
--   Form validation
--   Automated tests
+### Security
 
-------------------------------------------------------------------------
+- Prepared statements for all user input
+- Output escaped with `e()` against XSS
+- CSRF token required on every POST ([`routes.php`](routes.php))
+- Uploads checked by content, with a generated name and extension
+  ([`src/Imagem.php`](src/Imagem.php))
+- Passwords hashed with `password_hash`, and a new session ID after login
+
+## Tests
+
+```bash
+composer test
+```
+
+The end-to-end tests start PHP's built-in server with a temporary database and
+use the app over HTTP. GitHub Actions runs everything on PHP 8.3 and 8.4.
+
+## Possible improvements
+
+- Edit and delete books
+- Pagination
+- Login rate limiting
 
 ## License
 
-This project is licensed under the MIT License.
-
-------------------------------------------------------------------------
+[MIT](LICENSE)
 
 ## Author
 
