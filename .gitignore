@@ -1,0 +1,18 @@
+# Anotações locais
+instructions.txt
+
+# Dependências
+/vendor/
+
+# Banco local (criado por database/setup.php)
+*.sqlite
+
+# Capas enviadas pelos usuários
+/public/images/*
+!/public/images/.gitkeep
+
+.phpunit.cache/
+.env
+.idea/
+.vscode/
+.DS_Store
