@@ -1,4 +1,8 @@
-<?php require_once 'partials/_livro.php'; ?>
+<div class="mt-6">
+
+    <?php require __DIR__ . '/partials/_livro.php'; ?>
+
+</div>
 
 <h2>Avaliações</h2>
 
@@ -8,13 +12,13 @@
 
         <?php foreach($avaliacoes as $avaliacao): ?>
 
-            <div class="border border-stone-700 rounded">
+            <div class="border border-stone-700 rounded px-4 py-2">
 
-                <?= $avaliacao->avaliacao ?>
+                <?= nl2br(e($avaliacao->avaliacao)) ?>
 
                 <?php
                                     
-                    $nota = str_repeat('⭐', $avaliacao->nota)
+                    $nota = str_repeat('⭐', (int) $avaliacao->nota)
                     
                 ?>
 
@@ -36,6 +40,8 @@
 
                 <form class="p-4 space-y-4" method="POST" action="/avaliacao-criar">
 
+                    <?= csrf_field() ?>
+
                     <?php if ($validacoes = flash()->get('validacoes')): ?>
 
                         <div class="border-red-800 bg-red-900 text-red-400 px-4 py-1 rounded-md border-2 text-sm font-bold">
@@ -44,7 +50,7 @@
 
                                 <?php foreach ($validacoes as $validacao): ?>
 
-                                    <li><?= $validacao ?></li>
+                                    <li><?= e($validacao) ?></li>
 
                                 <?php endforeach; ?>
 
@@ -56,7 +62,7 @@
 
                     <div class="flex flex-col">
 
-                        <input name="livro_id" value="<?= $livro->id ?>" type="hidden">
+                        <input name="livro_id" value="<?= e($livro->id) ?>" type="hidden">
 
                         <label class="text-stone-400 mb-1">Avaliação</label>
 

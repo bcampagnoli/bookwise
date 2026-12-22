@@ -5,6 +5,8 @@
 
         name="pesquisar"
 
+        value="<?= e($pesquisar) ?>"
+
         class="border-stone-800 border-2 rounded-md bg-stone-900 text-sm focus:outline-none px-2 py-1 w-full"
 
         placeholder="Pesquisar..."
@@ -20,7 +22,7 @@
         
         foreach($livros as $livro) {
 
-            require 'partials/_livro.php';
+            require __DIR__ . '/partials/_livro.php';
 
         } 
     

@@ -8,7 +8,7 @@
         
             foreach($livros as $livro) {
 
-                require 'partials/_livro.php';
+                require __DIR__ . '/partials/_livro.php';
 
             } 
         
@@ -24,6 +24,8 @@
 
             <form class="p-4 space-y-4" method="POST" action="/livro-criar" enctype="multipart/form-data">
 
+                <?= csrf_field() ?>
+
                 <?php if ($validacoes = flash()->get('validacoes')): ?>
 
                     <div class="border-red-800 bg-red-900 text-red-400 px-4 py-1 rounded-md border-2 text-sm font-bold">
@@ -32,7 +34,7 @@
 
                             <?php foreach ($validacoes as $validacao): ?>
 
-                                <li><?= $validacao ?></li>
+                                <li><?= e($validacao) ?></li>
 
                             <?php endforeach; ?>
 
@@ -46,7 +48,7 @@
 
                     <label class="text-stone-400 mb-1">Imagem</label>
 
-                    <input type="file" name="imagem" class="border-stone-800 border-2 rounded-md bg-stone-900 text-sm focus:outline-none px-2 py-1 w-full">
+                    <input type="file" name="imagem" accept="image/jpeg,image/png,image/webp,image/gif" class="border-stone-800 border-2 rounded-md bg-stone-900 text-sm focus:outline-none px-2 py-1 w-full">
 
                 </div>
 
@@ -80,7 +82,7 @@
 
                     <select name="ano_de_lancamento" class="border-stone-800 border-2 rounded-md bg-stone-900 text-sm focus:outline-none px-2 py-1 w-full">
 
-                        <?php foreach(range(1000, date('Y')) as $ano): ?>
+                        <?php foreach(range(date('Y'), 1000) as $ano): ?>
 
                             <option value="<?= $ano ?>"><?= $ano ?></option>
 
